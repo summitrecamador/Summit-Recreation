@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Summit Recreation & Support | Self-Determination Program (SDP)</title>
+  <meta name="description" content="Community-based recreation and support for Self-Determination Program (SDP) participants. Simple, flexible, person-centered services." />
+
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#101824;
+      --text:#e8eef6;
+      --muted:#b7c3d1;
+      --accent:#79d6b5;
+      --accent2:#7aa7ff;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      --max: 980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% -10%, rgba(121,214,181,.18), transparent 60%),
+        radial-gradient(900px 600px at 95% 0%, rgba(122,167,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg), #06080b);
+      line-height:1.5;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 60px;}
+    header{
+      padding:26px 0 8px;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .brand h1{
+      margin:0;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing:.2px;
+      line-height:1.05;
+    }
+    .brand p{margin:0; color:var(--muted); max-width: 62ch}
+    .pillrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight:650;
+      box-shadow: none;
+      transition: transform .07s ease, background .2s ease, border .2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(121,214,181,.95), rgba(122,167,255,.95));
+      color:#071018;
+      border: 0;
+    }
+    .btn.primary:hover{filter:saturate(1.05); transform: translateY(-1px)}
+    .btn small{font-weight:600; opacity:.85}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      margin-top:18px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns: 1fr}
+    }
+
+    .card{
+      background: rgba(16,24,36,.72);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{margin:0 0 8px; font-size:20px}
+    .card p{margin: 0 0 10px; color: var(--muted)}
+    .list{margin:10px 0 0; padding-left:18px; color: var(--muted)}
+    .list li{margin:8px 0}
+    .kpi{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 520px){ .kpi{grid-template-columns:1fr} }
+    .kpi .box{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: 14px;
+      padding:12px;
+    }
+    .kpi .big{font-size:16px; font-weight:750}
+    .kpi .small{font-size:12.5px; color:var(--muted); margin-top:4px}
+
+    section{margin-top:16px}
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 860px){ .two{grid-template-columns:1fr} }
+
+    .steps{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+    .step{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      padding:12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .num{
+      width:30px; height:30px;
+      display:flex; align-items:center; justify-content:center;
+      border-radius: 10px;
+      background: rgba(121,214,181,.18);
+      border:1px solid rgba(121,214,181,.35);
+      font-weight:800;
+      color: var(--text);
+      flex: 0 0 auto;
+    }
+    footer{
+      margin-top:22px;
+      color: var(--muted);
+      font-size: 12.5px;
+      opacity: .95;
+    }
+    .divider{
+      height:1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+    .note{
+      font-size:12.5px;
+      color: var(--muted);
+      border-left: 3px solid rgba(121,214,181,.6);
+      padding-left: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>Summit Recreation &amp; Support</h1>
+        <p>Community-based recreation and support for <strong>Self-Determination Program (SDP)</strong> participants — person-centered, flexible, and built for real life.</p>
+
+        <div class="pillrow">
+          <div class="pill">SDP-friendly</div>
+          <div class="pill">Community-based &amp; virtual options</div>
+          <div class="pill">Amador &amp; surrounding counties</div>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">Start Intake Form</a>
+          <a class="btn" href="mailto:summitrecamador@gmail.com?subject=SDP%20Services%20Inquiry%20-%20Summit%20Recreation&amp;body=Hi%20Summit%20Recreation%20%26%20Support%2C%0A%0AI%E2%80%99m%20interested%20in%20SDP%20recreation%20services.%20Here%E2%80%99s%20a%20little%20about%20the%20participant%3A%0A%0A-%20Name%3A%0A-%20Age%3A%0A-%20City%2FCounty%3A%0A-%20Goals%20(interests)%3A%0A-%20Preferred%20days%2Ftimes%3A%0A-%20FMS%20provider%20(if%20known)%3A%0A%0AThank%20you!">Email Us</a>
+        </div>
+      </div>
+
+      <div class="card" style="min-width: 280px; max-width: 360px;">
+        <h2>At-a-glance</h2>
+        <div class="kpi">
+          <div class="box">
+            <div class="big">$70/hr</div>
+            <div class="small">Rate (per participant)</div>
+          </div>
+          <div class="box">
+            <div class="big">1:1 or small group</div>
+            <div class="small">Person-centered support</div>
+          </div>
+          <div class="box">
+            <div class="big">Flexible</div>
+            <div class="small">Weekdays &amp; weekends</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p><strong>Service area:</strong> Amador County + nearby counties (Sacramento, El Dorado, Placer, Calaveras, and surrounding areas).</p>
+        <p class="note"><strong>Note:</strong> Community-based &amp; virtual services only (no services delivered in the participant’s home).</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>What we do</h2>
+        <p>We help SDP participants build skills, confidence, and community through recreation-based goals.</p>
+        <ul class="list">
+          <li><strong>Community recreation:</strong> parks, trails, fitness, sports, adaptive recreation</li>
+          <li><strong>Life &amp; social skills through activities:</strong> routines, communication, community navigation</li>
+          <li><strong>Enrichment:</strong> music, arts, creative projects, hobbies and interests</li>
+          <li><strong>Outdoor &amp; wellness:</strong> hiking, nature-based recreation, mindfulness-in-motion</li>
+          <li><strong>Virtual options:</strong> planning, goal-setting, skill-building sessions</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Who it’s for</h2>
+        <p>Participants in the <strong>Self-Determination Program (SDP)</strong> who want meaningful, safe, and engaging recreation support aligned to their IPP goals.</p>
+        <ul class="list">
+          <li>Teens, young adults, and adults</li>
+          <li>Participants who want to grow independence through activities</li>
+          <li>Families seeking reliable, values-aligned support</li>
+        </ul>
+
+        <div class="divider"></div>
+        <p><strong>Payment:</strong> SDP participants typically pay through their <strong>Financial Management Service (FMS)</strong> using their SDP budget.</p>
+      </div>
+    </div>
+
+    <section class="two">
+      <div class="card">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <strong>Complete the intake form</strong>
+              <div style="color:var(--muted); margin-top:4px;">Tell us about interests, goals, availability, and your FMS (if known).</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <strong>Quick call to confirm fit</strong>
+              <div style="color:var(--muted); margin-top:4px;">We align on goals, schedule, and service plan.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <strong>Start services</strong>
+              <div style="color:var(--muted); margin-top:4px;">Community-based sessions with simple documentation for SDP billing needs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Rates &amp; basics</h2>
+        <ul class="list">
+          <li><strong>Rate:</strong> $70/hour (per participant)</li>
+          <li><strong>Minimum session:</strong> 1 hour (typical sessions 1–2 hours)</li>
+          <li><strong>Location:</strong> community-based settings (parks, trails, public spaces) or virtual</li>
+          <li><strong>Scheduling:</strong> flexible; consistent weekly times available</li>
+        </ul>
+        <p class="note">
+          Summit Recreation &amp; Support provides non-medical, recreation-based support. We do not provide clinical therapy or medical services.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Get started</h2>
+      <p>Fastest way: fill out the intake form. We’ll respond by email to schedule a quick call.</p>
+      <div class="cta">
+        <a class="btn primary" href="YOUR_GOOGLE_FORM_LINK_HERE" target="_blank" rel="noopener">Start Intake Form</a>
+        <a class="btn" href="mailto:summitrecamador@gmail.com?subject=SDP%20Services%20Inquiry%20-%20Summit%20Recreation">summitrecamador@gmail.com</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="divider"></div>
+      © <span id="yr"></span> Summit Recreation &amp; Support. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("yr").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
